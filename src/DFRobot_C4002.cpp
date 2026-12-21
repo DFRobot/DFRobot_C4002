@@ -688,7 +688,20 @@ sRetResult_t DFRobot_C4002::getNoteInfo(void)
   if (eSucceed == recData.resPonCode) {
     if (recData.packType == FRAME_TYPE_NOTIFICATION) {    //note
       if (recData.dataHeader.cmd == NOTE_RESULT_CMD) {
-        memcpy(&_detectResult, &recData.data[0], sizeof(sDetectResult_t));
+        // The notification payload is 18 bytes, packed, little-endian.
+        // Parse it field by field: sDetectResult_t is not packed, so on 32-bit
+        // MCUs a struct memcpy would read the fields at the wrong offsets (#2).
+        const uint8_t *p = recData.data;
+        _detectResult.targetStatus     = p[0];
+        _detectResult.light            = (uint16_t)p[1] | ((uint16_t)p[2] << 8);
+        _detectResult.existDistIndex   = (uint32_t)p[3] | ((uint32_t)p[4] << 8) | ((uint32_t)p[5] << 16) | ((uint32_t)p[6] << 24);
+        _detectResult.existCountDown   = (uint16_t)p[7] | ((uint16_t)p[8] << 8);
+        _detectResult.existTargetDist  = (uint16_t)p[9] | ((uint16_t)p[10] << 8);
+        _detectResult.existTargetEnery = p[11];
+        _detectResult.moveTargetDist   = (uint16_t)p[12] | ((uint16_t)p[13] << 8);
+        _detectResult.moveTargetSpeed  = (int16_t)((uint16_t)p[14] | ((uint16_t)p[15] << 8));
+        _detectResult.moveTargetEnery  = p[16];
+        _detectResult.moveTargetDirect = p[17];
         ret.noteType = eResult;
       } else if (recData.dataHeader.cmd == NOTE_ENVIRNMENT_CALIBRATION_CMD) {
         DBG("get calibration result");
