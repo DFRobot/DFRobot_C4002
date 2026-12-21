@@ -31,7 +31,11 @@ DFRobot_C4002::DFRobot_C4002(HardwareSerial *hSerial, uint32_t baud, uint8_t rxp
 bool DFRobot_C4002::begin(uint8_t outPin)
 {
 #if defined(ESP32)
+#if defined(ESP_ARDUINO_VERSION)
   _serial->begin(_baud, SERIAL_8N1, _rxpin, _txpin);
+#else
+  _serial->begin(_baud, _rxpin, _txpin, SERIAL_8N1);
+#endif
 #else
   _serial->begin(_baud);
 #endif
