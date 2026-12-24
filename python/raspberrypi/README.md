@@ -314,6 +314,7 @@ Download the library file before use, paste it into the custom directory for Ras
 
 ## History
 
+- 2026/12/24 - V1.0.1 version
 - 2025/11/04 - V1.0.0 version
 
 ## Credits

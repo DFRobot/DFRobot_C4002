@@ -5,8 +5,8 @@
 @copyright Copyright (c) 2025 DFRobot Co.Ltd (http://www.dfrobot.com)
 @license The MIT License (MIT)
 @author [JiaLi](zhixin.liu@dfrobot.com)
-@version V1.0
-@date 2025-11-04
+@version V1.0.1
+@date 2026-12-24
 @url https://github.com/DFRobot/DFRobot_C4002
 '''
 
